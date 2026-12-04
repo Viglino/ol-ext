@@ -138,6 +138,13 @@ var ol_style_Chart = class olstyleChart extends ol_style_RegularShape {
    */
   createRenderOptions() {
     var opt = super.createRenderOptions();
+    var stroke = 'none';
+    if (this._stroke) {
+      stroke = [
+        ol_color_asString(this._stroke.getColor() || '#000'),
+        this._stroke.getWidth() || 0,
+      ].join(',');
+    }
     opt.chartOptions = [
       'chart',
       Object.values(this._animation||{}).join(','),
@@ -146,6 +153,7 @@ var ol_style_Chart = class olstyleChart extends ol_style_RegularShape {
       (this._colors || []).join(','),
       this._donutratio,
       this._max,
+      stroke,
     ].join('-')
     return opt;
   }
