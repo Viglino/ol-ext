@@ -16,7 +16,7 @@ import ol_ext_element from '../util/element.js'
  *  @param {string} options.className control class name
  *  @param {Element | undefined} options.target Specify a target if you want the control to be rendered outside of the map's viewport.
  *  @param {ol/source/Vector | Array<ol/source/Vector>} options.source the source to search in
- *  @param {Array<ol.control.SelectBase>} options.controls an array of controls
+ *  @param {Array<ol.control.SelectBase>} [options.controls] an array of controls
  */
 var ol_control_SelectMulti = class olcontrolSelectMulti extends ol_control_SelectBase {
   constructor(options) {
@@ -33,7 +33,7 @@ var ol_control_SelectMulti = class olcontrolSelectMulti extends ol_control_Selec
 
     this._container = container;
     this._controls = [];
-    options.controls.forEach(this.addControl.bind(this));
+    (options.controls || []).forEach(this.addControl.bind(this));
   }
   /**
   * Set the map instance the control associated with.
@@ -42,7 +42,7 @@ var ol_control_SelectMulti = class olcontrolSelectMulti extends ol_control_Selec
   setMap(map) {
     if (this.getMap()) {
       this._controls.forEach(function (c) {
-        this.getMap().remveControl(c);
+        this.getMap().removeControl(c);
       }.bind(this));
     }
     super.setMap(map);

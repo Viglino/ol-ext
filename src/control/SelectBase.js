@@ -32,7 +32,7 @@ var ol_control_SelectBase = class olcontrolSelectBase extends ol_control_Control
       target: options.target
     });
 
-    this._features = this.setFeatures(options.features);
+    this.setFeatures(options.features);
 
     if (!options.target) {
       element.className = 'ol-select ol-unselectable ol-control ol-collapsed';
