@@ -362,8 +362,8 @@ var ol_control_Profile = class olcontrolProfile extends ol_control_Control {
         this._drawAt()
       }
     } else if (where.length) {
-      // Look for closest the point
-      for (i = 1; p = this.tab_[i]; i++) {
+      // Look for the closest point, including the first sample
+      for (i = 0; p = this.tab_[i]; i++) {
         var d = ol_coordinate_dist2d(p[3], where)
         if (d < d0) {
           p0 = p
@@ -379,8 +379,11 @@ var ol_control_Profile = class olcontrolProfile extends ol_control_Control {
       }
     }
     if (p0) {
-      var dx = (p0[0] * this.scale_[0] + this.margin_.left) / this.ratio
-      this._drawAt(p0, dx)
+      // A zero-length profile has no chart scale to draw with.
+      if (this.scale_ && this.tab_[this.tab_.length - 1][0] > 0) {
+        var dx = (p0[0] * this.scale_[0] + this.margin_.left) / this.ratio
+        this._drawAt(p0, dx)
+      }
       return p0[3]
     }
     return null
@@ -461,19 +464,21 @@ var ol_control_Profile = class olcontrolProfile extends ol_control_Control {
     if (dx > this.margin_.left / ratio - 20 && dx < (this.canvas_.width - this.margin_.right) / ratio + 8
       && dy > this.margin_.top / ratio && dy < (this.canvas_.height - this.margin_.bottom) / ratio) {
       var d = (dx * ratio - this.margin_.left) / this.scale_[0]
-      var p0 = this.tab_[0]
       var index, p
       for (index = 1; p = this.tab_[index]; index++) {
         if (p[0] >= d) {
-          if (d < (p[0] + p0[0]) / 2) {
-            index = 0
-            p = p0
+          var previous = this.tab_[index - 1]
+          if (d < (p[0] + previous[0]) / 2) {
+            index--
+            p = previous
           }
           break
         }
       }
-      if (!p)
-        p = this.tab_[this.tab_.length - 1]
+      if (!p) {
+        index = this.tab_.length - 1
+        p = this.tab_[index]
+      }
       dx = Math.max(this.margin_.left / ratio, Math.min(dx, (this.canvas_.width - this.margin_.right) / ratio))
       
       // invalid y value
