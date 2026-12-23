@@ -23,7 +23,7 @@ var ol_filter_PencilSketch = class olfilterPencilSketch extends ol_filter_Base {
     super(options);
 
     this.set('blur', options.blur || 8);
-    this.set('intensity', options.intensity || .8);
+    this.set('intensity', options.intensity == null ? .8 : options.intensity);
   }
   /** @private
    */

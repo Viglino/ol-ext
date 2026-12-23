@@ -12,7 +12,7 @@ import ol_ext_SVGFilter from '../SVGFilter.js'
  * @param {object} options
  *  @param {string} [options.id]
  *  @param {number} [options.scale=1]
- *  @param {number} [options.ligth=50] light option. 0: darker, 100: lighter
+ *  @param {number} [options.light=50] light option. 0: darker, 100: lighter
  */
 var ol_ext_SVGFilter_Paper = class olextSVGFilterPaper extends ol_ext_SVGFilter {
   constructor(options) {
@@ -37,7 +37,7 @@ var ol_ext_SVGFilter_Paper = class olextSVGFilterPaper extends ol_ext_SVGFilter 
       result: 'paper',
       operations: [{
         feoperation: 'feDistantLight',
-        elevation: options.light || 50,
+        elevation: options.light == null ? 50 : options.light,
         azimuth: 75
       }]
     });

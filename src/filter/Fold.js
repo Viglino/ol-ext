@@ -24,7 +24,7 @@ var ol_filter_Fold = class olfilterFold extends ol_filter_Base {
     super(options);
 
     this.set('fold', options.fold || [8, 4]);
-    this.set('margin', options.margin || 8);
+    this.set('margin', options.margin == null ? 8 : options.margin);
     this.set('padding', options.padding || 8);
     if (typeof options.fsize == 'number')
       options.fsize = [options.fsize, options.fsize];
