@@ -42,7 +42,8 @@ var ol_filter_Colorize = class olfilterColorize extends ol_filter_Base {
     }
     var color = options.color ? ol_color_asArray(options.color) : [options.red, options.green, options.blue, options.value]
     this.set('color', ol_color_asString(color))
-    this.set('value', options.value || 1)
+    var value = options.value == null ? 1 : options.value
+    this.set('value', value)
     this.set('preserveAlpha', options.preserveAlpha)
     var v
     switch (options.operation) {
@@ -74,7 +75,7 @@ var ol_filter_Colorize = class olfilterColorize extends ol_filter_Base {
       }
       default: {
         this.set('operation', 'color')
-        this.setValue(options.value || 1)
+        this.setValue(value)
         break
       }
     }
